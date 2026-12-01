@@ -26,8 +26,8 @@
     </header>
 
     <section class="buffer-banner">
-      <p class="buffer-banner-text">Hey BUFFER! 👋✨</p>
-      <a href="buffer.html" target="_blank" rel="noopener noreferrer" class="buffer-cta-button" id="bufferPageLink">Check this! 👀</a>
+      <p class="buffer-banner-text">Hey ALAN! 👋✨</p>
+      <a href="alan.html" target="_blank" rel="noopener noreferrer" class="buffer-cta-button" id="bufferPageLink">Check this! 👀</a>
     </section>
 
     <section id="about">
@@ -471,14 +471,14 @@
     </footer>
   </main>
   <script>
-    // Fix "Check this!" link so buffer.html is in the same folder as the current page (not under index.html)
+    // Fix "Check this!" link so alan.html is in the same folder as the current page (not under index.html)
     document.addEventListener('DOMContentLoaded', function() {
       var bufferLink = document.getElementById('bufferPageLink');
       if (bufferLink && location.pathname) {
         var path = location.pathname;
         // Use the directory of the current page (e.g. / or /portfolio/), never treat index.html as a folder
         var base = path.endsWith('/') ? path : (path.substring(0, path.lastIndexOf('/') + 1) || '/');
-        bufferLink.href = base + 'buffer.html';
+        bufferLink.href = base + 'alan.html';
       }
     });
 

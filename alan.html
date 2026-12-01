@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Alan! – Sara Uberti-Bona Marin</title>
+<style>
+  :root{
+    --bg:#f7f4f1; --ink:#2b2b2b; --muted:#5d5d5d; --blue:#5b9bd5; --blue-dark:#3a7fc0;
+    --card:#ffffff; --line:#e2ddd8; --soft:#ebedf2; --lock:#c0504d; --lock-soft:#f8eceb;
+    --green:#4f9a6b; --green-soft:#e9f3ec; --amber:#c98a2b; --amber-soft:#f8f0e2;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Georgia,serif;line-height:1.75;font-size:17px;
+    background-image:linear-gradient(rgba(0,0,0,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.018) 1px,transparent 1px);background-size:48px 48px}
+  nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:42px;padding:22px 16px;flex-wrap:wrap}
+  nav a{color:var(--blue);text-decoration:none;letter-spacing:.06em;font-size:15px}
+  nav a:hover{color:var(--blue-dark);text-decoration:underline}
+  main{max-width:900px;margin:0 auto;padding:56px 24px 80px}
+  h1{font-weight:400;color:var(--blue);font-size:52px;letter-spacing:-.02em;margin:0 0 8px;line-height:1.15}
+  .sub{color:var(--blue);font-size:19px;margin:0 0 22px}
+  h2{font-weight:400;color:var(--blue);letter-spacing:.05em;font-size:28px;margin:2px 0 6px}
+  .part{display:block;font-size:12.5px;letter-spacing:.18em;color:var(--muted);margin-top:76px}
+  h3{font-weight:400;color:var(--blue);font-size:20px;margin:0 0 6px}
+  p{margin:0 0 16px}
+  .lead{max-width:720px;color:#3d3d3d}
+  .callout{background:var(--soft);border:1px solid #d6dcea;border-left:4px solid var(--blue);border-radius:4px;padding:20px 26px;margin:28px 0}
+  .callout p:last-child{margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px 30px}
+  .muted{color:var(--muted)}
+  .small{font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+  .chips span{border:1px solid #c9d8ec;color:var(--blue-dark);border-radius:20px;padding:4px 14px;font-size:14px;background:#fff}
+  .chips.tools span{border-color:#e6c690;color:#8a5d17;background:var(--amber-soft)}
+  .curious{margin:22px 0 8px;font-size:16px}
+
+  /* Diamond */
+  .diamond-wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:26px}
+  svg.diamond{width:100%;height:auto;display:block}
+  .node{cursor:pointer;outline:none}
+  .node:focus-visible circle.ring{stroke-width:4}
+  .node circle.ring{fill:#fff;stroke:var(--blue);stroke-width:2;transition:all .2s}
+  .node:hover circle.ring,.node.active circle.ring{fill:var(--blue)}
+  .node:hover text.icon,.node.active text.icon{fill:#fff}
+  .node.lock circle.ring{stroke:var(--lock)}
+  .node.lock:hover circle.ring,.node.lock.active circle.ring{fill:var(--lock)}
+  .node text.icon{font-size:30px;text-anchor:middle;dominant-baseline:central;fill:var(--blue);pointer-events:none;font-family:Georgia,serif}
+  .node.lock text.icon{fill:var(--lock)}
+  .node text.label{font-size:15px;text-anchor:middle;fill:var(--ink);pointer-events:none}
+  .node text.num{font-size:12px;text-anchor:middle;fill:var(--muted);letter-spacing:.12em;pointer-events:none}
+  .edge{stroke:var(--blue);stroke-width:1.6;fill:none}
+  .edge.learn{stroke:#9bbbe0;stroke-dasharray:5 6}
+  .flowlbl{font-size:12px;fill:var(--muted);font-style:italic}
+  .panel{position:sticky;top:96px}
+  .panel .tag{display:inline-block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:3px;margin:0 6px 10px 0;background:var(--soft);color:var(--blue-dark)}
+  .panel .tag.red{background:var(--lock-soft);color:var(--lock)}
+  .panel .tag.green{background:var(--green-soft);color:var(--green)}
+  .panel h4{font-weight:400;color:var(--blue);font-size:16px;letter-spacing:.06em;margin:16px 0 4px}
+  .panel ul{margin:0;padding-left:20px}
+  .hint{font-size:14px;color:var(--muted);text-align:center;margin-top:6px}
+  .kpi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;margin-top:30px}
+  .kpi ul{margin:0;padding-left:20px;font-size:15.5px}
+
+  /* Demo app */
+  .demo-note{display:inline-block;font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--amber-soft);color:#8a5d17;border:1px solid #ecd9b5;border-radius:3px;padding:3px 9px;margin-bottom:10px}
+  .app{font-family:var(--sans);font-size:14px;line-height:1.5;background:#fff;border:1px solid #d9d4ce;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.06);margin-top:22px;overflow:hidden;color:#2b2b2b}
+  .app .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:#fafbfd}
+  .app .bar b{font-weight:600}
+  .app .bar small{color:#888}
+  .tabs{display:flex;gap:4px}
+  .tabs button{font:inherit;border:1px solid var(--line);background:#fff;color:#555;border-radius:6px;padding:6px 12px;cursor:pointer}
+  .tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:#fff}
+  .stats span{background:var(--soft);border-radius:4px;padding:4px 10px;font-size:12.5px;color:#4a5a70}
+  .stats b{color:var(--blue-dark)}
+  .view{padding:18px}
+  .hidden{display:none!important}
+  .search{width:100%;font:inherit;border:1px solid var(--line);border-radius:6px;padding:9px 12px;margin-bottom:12px}
+  .elist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .elist button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 11px;cursor:pointer;color:#333}
+  .elist button.on{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+  .map{border:1px solid var(--line);border-radius:6px;background:#fbfcfe;overflow-x:auto}
+  .map svg{display:block;width:100%;min-width:560px;height:auto}
+  .enode{cursor:pointer}
+  .enode rect{fill:#fff;stroke:#c9d3df;stroke-width:1.2}
+  .enode.chain rect{stroke:var(--blue);stroke-width:2}
+  .enode.sel rect{fill:var(--blue);stroke:var(--blue-dark)}
+  .enode.sel text{fill:#fff}
+  .enode text{font-size:12.5px;text-anchor:middle;fill:#333;pointer-events:none}
+  .enode text.code{font-size:10.5px;fill:#888;letter-spacing:.06em}
+  .enode.sel text.code{fill:#dbe9f7}
+  .enode.sub rect{stroke:var(--green);stroke-width:2}
+  .eedge.sub{stroke:var(--green);stroke-width:2}
+  .elbl.sub{fill:var(--green);font-weight:700}
+  .mapbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px;color:#7a8696;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg button{font:inherit;font-size:13px;text-transform:none;letter-spacing:0;font-weight:400;border:0;background:#fff;color:#555;padding:6px 12px;cursor:pointer}
+  .seg button.on{background:var(--soft);color:var(--blue-dark);font-weight:600}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#777;margin-top:6px}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:2px solid}
+  .lg.sel{background:var(--blue);border-color:var(--blue-dark)} .lg.up{border-color:var(--blue)} .lg.down{border-color:var(--green)}
+  .addf{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #eee}
+  .addf select,.addf input{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:#fff}
+  .addf input{flex:1;min-width:160px}
+  .eedge{stroke:#cfd6df;stroke-width:1.4;fill:none}
+  .eedge.chain{stroke:var(--blue);stroke-width:2.4}
+  .elbl{font-size:11px;fill:#777}
+  .elbl.chain{fill:var(--blue-dark);font-weight:700}
+  .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+  .box{border:1px solid var(--line);border-radius:6px;padding:14px}
+  .box h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7a8696;font-weight:600}
+  .path{font-size:13px;margin:3px 0;color:#444}
+  .ubo-t{width:100%;border-collapse:collapse;font-size:13px}
+  .ubo-t td{padding:5px 4px;border-bottom:1px solid #eee}
+  .ubo-t td:last-child{text-align:right;font-weight:600}
+  .yes{color:var(--green)} .no{color:#999}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btn{font:inherit;font-size:13px;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:6px;padding:7px 12px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--blue-dark)}
+  .btn:hover{filter:brightness(.96)}
+  .doc{margin-top:14px;border:1px solid #d9d4ce;border-radius:6px;background:#fffdf9;padding:20px 22px;font-family:"Times New Roman",Georgia,serif;font-size:15px;line-height:1.6}
+  .doc .dh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--sans);font-size:12px;color:#8a5d17;margin-bottom:10px}
+  .doc h5{font-size:18px;font-weight:400;margin:0 0 4px;color:#222;letter-spacing:.04em}
+  .doc table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:14px}
+  .doc td,.doc th{border:1px solid #e4ddd3;padding:5px 8px;text-align:left}
+  .doc th{font-weight:400;color:#666;background:#faf6ef}
+  .sig{display:flex;gap:30px;flex-wrap:wrap;margin-top:16px;font-size:14px}
+  .sig div{flex:1;min-width:160px;border-top:1px solid #999;padding-top:4px;color:#666}
+  .toast{margin-top:10px;font-size:13px;background:var(--green-soft);color:#2f6e46;border-radius:6px;padding:8px 12px}
+  .toast.warn{background:var(--lock-soft);color:var(--lock)}
+  .ftree{font-family:var(--mono);font-size:12.5px;line-height:1.85;white-space:pre;overflow-x:auto;margin:0;color:#333}
+  .ftree .f{color:var(--blue-dark)}
+  .ftree .file{color:#555}
+  .ftree .new{background:#fff3c4;color:#6b4d00;border-radius:2px;padding:0 3px}
+  .ftree .lk{color:var(--lock);cursor:pointer;text-decoration:underline dotted}
+  .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#666;font-weight:600}
+  .form input,.form select{font:inherit;font-size:14px;font-weight:400;border:1px solid var(--line);border-radius:6px;padding:8px 10px;color:#222;background:#fff}
+  .form .full{grid-column:1/-1}
+  .err{color:var(--lock);font-size:13px;margin-top:8px}
+
+  .bridge{margin-top:30px}
+  .honest{background:var(--amber-soft);border:1px solid #ecd9b5;border-left:4px solid var(--amber);border-radius:4px;padding:20px 26px;margin:30px 0 0}
+  .honest p:last-child{margin:0}
+
+  /* Hackathon */
+  .hack{border-top:3px solid var(--amber);margin-top:22px}
+  .hsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-size:15px;line-height:1.55}
+  .hsteps b{display:block;font-weight:400;color:var(--blue);font-size:17px;margin-bottom:2px}
+
+  .chips a{border:1px solid #c9d8ec;color:var(--blue-dark);border-radius:20px;padding:4px 14px;font-size:14px;background:#fff;text-decoration:none}
+  .chips a:hover{background:var(--soft)}
+  a.plink{color:var(--blue-dark);text-decoration:underline;text-decoration-color:#a9c6e6;text-underline-offset:3px}
+  a.plink::after{content:" ↗";font-size:.8em}
+  nav a.navfun{background:var(--amber-soft);color:#8a5d17;border-radius:14px;padding:0 10px}
+  .jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 4px}
+  .jump a{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;text-decoration:none;color:var(--blue);font-size:18px;line-height:1.35;transition:transform .15s,box-shadow .15s}
+  .jump a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+  .jump a span{display:block;font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
+  .jump a small{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+  .jump a.fun{background:linear-gradient(135deg,#fdf3df,#f8e6c4);border-color:#e6c690;color:#8a5d17}
+  .jump a.fun span{font-size:18px;letter-spacing:0}
+  .funbox{margin-top:80px;background:linear-gradient(135deg,#fdf6e7,#f8e9cc);border:1px solid #e6c690;border-radius:10px;padding:34px 34px 30px;position:relative;overflow:hidden}
+  .funbox::before{content:"✦ ✧ ✦";position:absolute;right:26px;top:18px;color:#e0b96a;letter-spacing:.3em;font-size:18px}
+  .funbox h2{color:#8a5d17;font-size:32px;margin:6px 0 8px}
+  .funbadge{display:inline-block;background:#fff;border:1px solid #e6c690;color:#8a5d17;border-radius:20px;padding:4px 14px;font-size:14px;letter-spacing:.06em}
+  .funbox .hack{border-top:3px solid var(--amber)}
+  .hsteps > div{background:var(--amber-soft);border-radius:6px;padding:12px 14px}
+  @media (max-width:820px){.jump{grid-template-columns:minmax(0,1fr)} .funbox{padding:26px 20px}}
+  footer{text-align:center;color:var(--muted);font-size:15px;margin-top:70px}
+  footer a{color:var(--blue)}
+
+  @media (max-width:820px){
+    h1{font-size:38px}
+    .diamond-wrap,.kpi,.detail{grid-template-columns:minmax(0,1fr)}
+    .panel{position:static}
+    nav{gap:22px}
+  }
+  @media (max-width:520px){
+    .hsteps,.form{grid-template-columns:minmax(0,1fr)}
+    .card{padding:22px 20px}
+    .view{padding:14px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">← main site</a>
+  <a href="#case">case study</a>
+  <a href="#demo">try the demo</a>
+  <a href="#hackathon" class="navfun">🎉 fun add-on</a>
+</nav>
+
+<main>
+  <h1>Hey Alan!</h1>
+  <p class="sub">This role got me thinking.</p>
+  <p class="lead">I really like this opportunity. Reading the posting, I kept coming up with ideas for things I could do in the role, so I wanted to share some of them rather than just send a CV. This page is a small taste of what I can offer: one project I'd love to work on, a demo you can try, and the experience behind it.</p>
+  <div class="callout">
+    <p><strong>I'm a lawyer who builds.</strong> I spot where legal work gets stuck, design the fix and build it myself. The ideas below aren't only theory: I've already built versions of them at my current company.</p>
+  </div>
+  <div class="chips">
+    <span>Legally trained · Spanish Bar</span><a href="index.html#projects">80+ entities · 55+ countries</a><span>Senior Legal Ops</span>
+  </div>
+  <div class="jump">
+    <a href="#case"><span>01</span>Case study<small>Structuring the opening of a new entity</small></a>
+    <a href="#demo"><span>02</span>Try the demo<small>Group map, UBO and folders</small></a>
+    <a href="#hackathon" class="fun"><span>🎉</span>Fun add-on<small>A legal tech hackathon idea</small></a>
+  </div>
+  <p class="curious"><strong>Curious by default.</strong> I like trying new tools to find the right one for each problem:</p>
+  <div class="chips tools">
+    <span>Slack apps</span><span>Web apps from scratch</span><span>n8n</span><span>Apps Script</span><span>AI-assisted builds</span>
+  </div>
+
+  <!-- CASE STUDY -->
+  <span class="part">CASE STUDY</span>
+  <h2 id="case">Structuring the opening of a new entity</h2>
+  <p class="lead">As Alan expands into new countries, each one needs a new entity, and every entity creates documents, deadlines and confidential data. Here's how I would structure that process: four stages in one loop, where everything we learn goes back into a Knowledge Base. <span class="muted">Click each point.</span></p>
+
+  <div class="diamond-wrap">
+    <div>
+      <svg class="diamond" viewBox="0 0 520 520" role="img" aria-label="Entity lifecycle diagram">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b9bd5"/></marker>
+          <marker id="arl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9bbbe0"/></marker>
+        </defs>
+        <path class="edge" d="M222,100 L118,204" marker-end="url(#ar)"/>
+        <path class="edge" d="M118,316 L222,420" marker-end="url(#ar)"/>
+        <path class="edge" d="M298,420 L402,316" marker-end="url(#ar)"/>
+        <path class="edge" d="M402,204 L298,100" marker-end="url(#ar)"/>
+        <path class="edge learn" d="M134,252 Q215,215 238,152" marker-end="url(#arl)"/>
+        <path class="edge learn" d="M260,396 L260,152" marker-end="url(#arl)"/>
+        <text class="flowlbl" x="128" y="140" transform="rotate(-45 128 140)">research</text>
+        <text class="flowlbl" x="110" y="388" transform="rotate(45 110 388)">signed &amp; filed</text>
+        <text class="flowlbl" x="360" y="398" transform="rotate(-45 360 398)">opened</text>
+        <text class="flowlbl" x="352" y="122" transform="rotate(45 352 122)">updates</text>
+        <text class="flowlbl" x="268" y="270">learnings</text>
+        <line x1="260" y1="22" x2="330" y2="22" stroke="#c98a2b" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <rect x="332" y="6" width="150" height="32" rx="16" fill="#f8f0e2" stroke="#c98a2b"/>
+        <text x="407" y="27" text-anchor="middle" font-size="13" fill="#8a5d17">feeds a Slack bot</text>
+        <g class="node active" data-k="kb" tabindex="0">
+          <circle class="ring" cx="260" cy="72" r="44"/><text class="icon" x="260" y="70">✦</text>
+          <text class="num" x="190" y="60">01</text><text class="label" x="260" y="140">Knowledge Base</text>
+        </g>
+        <g class="node lock" data-k="pre" tabindex="0">
+          <circle class="ring" cx="90" cy="260" r="44"/><text class="icon" x="90" y="258">⚿</text>
+          <text class="num" x="90" y="200">02</text><text class="label" x="90" y="326">Pre-incorporation</text>
+        </g>
+        <g class="node" data-k="corp" tabindex="0">
+          <circle class="ring" cx="260" cy="448" r="44"/><text class="icon" x="260" y="446">❒</text>
+          <text class="num" x="190" y="460">03</text><text class="label" x="260" y="512">Corporate documents</text>
+        </g>
+        <g class="node" data-k="maint" tabindex="0">
+          <circle class="ring" cx="430" cy="260" r="44"/><text class="icon" x="430" y="258">↻</text>
+          <text class="num" x="430" y="200">04</text><text class="label" x="430" y="326">Maintenance</text>
+        </g>
+      </svg>
+      <p class="hint">Solid line: the entity moves forward. Dashed line: what we learn goes back to the Knowledge Base.</p>
+    </div>
+    <div class="panel card" id="panel" aria-live="polite"></div>
+  </div>
+
+  <div class="kpi card">
+    <div>
+      <h3>The structure makes it measurable</h3>
+      <p class="small" style="margin:0">The structure isn't only about keeping things tidy. Because every entity follows the same steps, the automations can pull data from each one.</p>
+      <p class="small" style="margin:10px 0 0">I've done this before with Jira dashboards by country, team member and ticket type. See <a class="plink" href="index.html#projects">Legal Data Visibility &amp; KPI Dashboarding</a>.</p>
+    </div>
+    <ul>
+      <li>How long an opening takes, from first research to registration</li>
+      <li>Where openings get stuck, and waiting on whom</li>
+      <li>Which documents are still missing for each entity</li>
+      <li>How many yearly deadlines are met on time</li>
+    </ul>
+  </div>
+
+  <!-- DEMO -->
+  <span class="part" id="demo">TRY IT</span>
+  <h2>A simplified demo</h2>
+  <p class="lead">At my current company I built a script that creates the same folder structure for every new entity, now used across 80+ entities, and an entity app that maps the group structure and generates the UBO document ready for signature. This is a simplified version of both, so you can try it.</p>
+  <p class="small" style="margin:-6px 0 14px">The real projects: <a class="plink" href="index.html#projects">Automation for new Entity Document Structure</a> and <a class="plink" href="index.html#projects">Corporate and Entity Structure</a>.</p>
+  <span class="demo-note">Simplified demo · fictional data</span>
+  <p class="small muted" style="margin:0">The entities and percentages are made up for this demo and don't reflect Alan's real structure.</p>
+
+  <div class="app" id="app">
+    <div class="bar">
+      <div><b>Entity platform</b> <small>· demo</small></div>
+      <div class="tabs">
+        <button class="on" data-tab="ent">Entities &amp; UBO</button>
+        <button data-tab="new">+ New entity</button>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+
+    <div class="view" id="view-ent">
+      <input class="search" id="search" type="search" placeholder="Search an entity, e.g. Spain" aria-label="Search entities">
+      <div class="elist" id="elist"></div>
+      <div class="mapbar">
+        <span>Structure view</span>
+        <div class="seg" id="seg">
+          <button class="on" data-mode="group">Whole group</button>
+          <button data-mode="entity" id="segEntity">Selected company</button>
+        </div>
+      </div>
+      <div class="map" id="map"></div>
+      <div class="legend"><span><i class="lg sel"></i>selected</span><span><i class="lg up"></i>owners above</span><span><i class="lg down"></i>subsidiaries below</span></div>
+      <div class="detail">
+        <div class="box" id="chainBox"></div>
+        <div class="box" id="uboBox"></div>
+      </div>
+      <div id="docArea"></div>
+      <div class="box" id="folderBox" style="margin-top:14px"></div>
+    </div>
+
+    <div class="view hidden" id="view-new">
+      <p style="margin:0 0 14px;color:#555">Enter the entity name and a short code. The platform creates the full folder structure, following the naming convention, and adds the entity to the group map.</p>
+      <div class="form">
+        <label>Entity name<input id="fName" placeholder="e.g. Alan Portugal" maxlength="40"></label>
+        <label>Short code<input id="fCode" placeholder="e.g. ALPT" maxlength="6"></label>
+        <label>Country code<input id="fCountry" placeholder="e.g. PT" maxlength="2"></label>
+        <span></span>
+        <label>Owned by<select id="fParent"></select></label>
+        <label>Ownership %<input id="fPct" type="number" min="1" max="100" value="100"></label>
+        <label>Second owner (optional)<select id="fParent2"></select></label>
+        <label>Ownership %<input id="fPct2" type="number" min="0" max="99" value="0"></label>
+      </div>
+      <div class="err" id="fErr"></div>
+      <div class="btns"><button class="btn" id="fCreate">Create entity &amp; folders</button></div>
+      <div id="newResult"></div>
+    </div>
+  </div>
+
+  <p class="lead bridge">The same idea (one structure, clear owners, dates and evidence, and learnings going back to a Knowledge Base) could work just as well for compliance processes, like tracking regulatory obligations or following audit findings through to a fix.</p>
+
+  <div class="honest">
+    <p><strong>To be honest:</strong> so far I've worked closer to corporate than to compliance. The compliance side of my work has been consumer claims (see my <a class="plink" href="index.html#projects">claims workflow</a>), UBO checks and regulatory notifications. The same goes for French: I'm not fluent yet. I'm really looking forward to learning both, and working next to Alan's experts is a big part of why this role appeals to me.</p>
+  </div>
+
+  <!-- HACKATHON -->
+  <section class="funbox" id="hackathon">
+  <span class="funbadge">🎉 A fun add-on</span>
+  <h2>A legal tech hackathon</h2>
+  <p class="lead">Most lawyers already have AI tools, but they use them for one-off questions, not to remove repetitive work. The people who know where the pain is are the lawyers and experts themselves. So why not let them build?</p>
+  <div class="card hack">
+    <p class="small" style="margin-bottom:16px"><strong>How it works:</strong> every participant gets a ready-made prompt. It looks at how they use their AI today and suggests three automation ideas. They pick one, and the prompt turns it into a standard spec that I can build from. Then each person chooses how much time to give:</p>
+    <div class="hsteps">
+      <div><b>Spark · 15–20 min</b>Run the prompt and submit the spec. We build the best ideas.</div>
+      <div><b>Build · 1 hour</b>Create one or two AI skills or a simple script from a starter kit.</div>
+      <div><b>Ship · full day</b>Build a tool for the whole team with a builder partner.</div>
+    </div>
+    <p class="small muted" style="margin:16px 0 0">Everyone takes part on the same day, and it ends with short demos. Everything is built with tools the team already uses, and what one person builds, everyone can reuse. It's a quick way to find the next process worth fixing, straight from the people who live with it.</p>
+  </div>
+  <p class="small" style="margin:14px 0 0">It builds on tools I've already made for lawyers, like my <a class="plink" href="index.html#projects">Contract Review Assistant</a>, a Chrome extension that flags issues in Jira tickets.</p>
+  </section>
+
+  <footer>
+    <p>I'd love to talk about it.<br><a href="mailto:sarauberti@gmail.com">sarauberti@gmail.com</a> · <a href="https://www.linkedin.com/in/sara-uberti-bona-848644346/">LinkedIn</a> · <a href="index.html#projects">see my projects</a></p>
+  </footer>
+</main>
+
+<script>
+/* ---------- Diamond ---------- */
+const DATA = {
+  kb: {
+    t: "01 · Knowledge Base", tags:[["The source of truth",""],["Feeds the bot","green"]],
+    p: "Everything we research, decide or learn about a country, kept in one place.",
+    inside: ["Research and legal assessments","First communications on how to open","Requirements and checklists","Country particularities, such as how documents must be named or signed"],
+    auto: "Every stage writes its learnings back here. AI could draft the checklist for a new country from previous openings, and a Slack bot could answer quick questions, such as where a document is or what a country requires."
+  },
+  pre: {
+    t: "02 · Pre-incorporation", tags:[["Confidential","red"],["Needs leadership","red"]],
+    p: "The documents needed to open the entity. They're personal, hard to collect, and need coordination with the CEO and leadership.",
+    inside: ["IDs and passports","Proof of address","Wet-ink signatures, notarisation and apostilles","Powers of attorney"],
+    auto: "The same people sign for many entities, so their documents would be stored once in a secure vault (such as Keeper), not in every folder. Access is always requested from a small group of custodians, and the bot never sees them."
+  },
+  corp: {
+    t: "03 · Corporate documents", tags:[["Shared by role",""],["Generated by script","green"]],
+    p: "Once the entity exists, its base documents are also needed by Tax, Finance and HR.",
+    inside: ["Articles of Association","Registry extracts","Board and shareholder decisions","Tax and HR registrations"],
+    auto: "A script creates the folder, always in the same order, and every file follows one naming convention. Each team sees only what it needs. Templates could also be filled in automatically, as in my <a class=\"plink\" href=\"index.html#projects\">Template-Based Contract Generation</a> project."
+  },
+  maint: {
+    t: "04 · Maintenance", tags:[["Tied to dates",""],["Always up to date","green"]],
+    p: "Keeping the entity compliant all year, with documents that change and deadlines that can't be missed.",
+    inside: ["Annual accounts and filings","UBO declarations","Director mandates","Address, licences and renewals"],
+    auto: "Every obligation has an owner, a date and reminders. The UBO document is generated from the group map (try it in the demo below). New versions replace old ones in the same place."
+  }
+};
+const panel=document.getElementById('panel'), nodes=document.querySelectorAll('.node');
+function show(k){
+  const d=DATA[k];
+  nodes.forEach(n=>n.classList.toggle('active',n.dataset.k===k));
+  panel.innerHTML=`<h3>${d.t}</h3>`+d.tags.map(([x,c])=>`<span class="tag ${c}">${x}</span>`).join('')+
+    `<p class="small">${d.p}</p><h4>What's inside</h4><ul class="small">${d.inside.map(i=>`<li>${i}</li>`).join('')}</ul>`+
+    `<h4>How it works</h4><p class="small" style="margin:0">${d.auto}</p>`;
+}
+nodes.forEach(n=>{n.addEventListener('click',()=>show(n.dataset.k));
+  n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(n.dataset.k);}});});
+show('kb');
+
+/* ---------- Demo: entity platform ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date().toISOString().slice(0,10);
+const ROOT="ALFR";
+// owners: {e: entityCode, pct}. Any remainder up to 100% is held outside the group.
+const ENT=[
+  {code:"ALFR",name:"Alan France",cc:"FR",owners:[]},
+  {code:"ALBE",name:"Alan Belgium",cc:"BE",owners:[{e:"ALFR",pct:100}]},
+  {code:"ALIT",name:"Alan Italy",cc:"IT",owners:[{e:"ALFR",pct:100}]},
+  {code:"ALCA",name:"Alan Canada",cc:"CA",owners:[{e:"ALFR",pct:100}]},
+  {code:"ALCI",name:"Alan Côte d'Ivoire",cc:"CI",owners:[{e:"ALFR",pct:100}]},
+  {code:"ALES",name:"Alan Spain",cc:"ES",owners:[{e:"ALFR",pct:90},{e:"ALIT",pct:10}]},
+];
+const byCode=c=>ENT.find(e=>e.code===c);
+let foldersCreated=0, uboGenerated=0, selected="ALES", mode="group", lastDoc=null;
+
+/* ----- Folders ----- */
+const TREE={};
+function template(e,seed){
+  const f=(n,files=[],kids=[])=>({n,files,kids});
+  return [
+    f("00_Knowledge_Base",["Research_and_legal_assessments","Requirements_checklist","Country_particularities"]),
+    Object.assign(f("01_Pre-incorporation",["Signatory_checklist"]),{vault:true}),
+    f("02_Corporate_Documents",[],[
+      f("02.1_Articles_of_Association",seed?[`${e.cc}_${e.code}_AoA_2025-01-15_v01.pdf`]:[]),
+      f("02.2_Registry_extracts",seed?[`${e.cc}_${e.code}_RegistryExtract_2025-02-03_v01.pdf`]:[]),
+      f("02.3_Board_and_shareholder_decisions"),
+      f("02.4_Tax_and_HR_registrations")]),
+    f("03_Maintenance",[],[
+      f("03.1_Annual_accounts_and_filings"),
+      f("03.2_UBO_declarations"),
+      f("03.3_Director_mandates")]),
+    f("99_Archive")
+  ];
+}
+const countFolders=t=>t.reduce((s,x)=>s+1+countFolders(x.kids),0);
+function addEntityFolders(e,seed){ TREE[e.code]=template(e,seed); foldersCreated+=countFolders(TREE[e.code]); }
+ENT.forEach(e=>addEntityFolders(e,true));
+const findFolder=(t,n)=>{for(const x of t){if(x.n===n)return x;const r=findFolder(x.kids,n);if(r)return r;}return null;};
+
+function treeHtml(e){
+  let out=`<span class="f">${e.cc} – ${esc(e.name)}/</span>\n`;
+  const walk=(list,pre)=>list.forEach((x,i)=>{
+    const last=i===list.length-1, br=pre+(last?'└── ':'├── '), nx=pre+(last?'    ':'│   ');
+    out+=`${br}<span class="f ${x.isNew?'new':''}">${esc(x.n)}</span>\n`;
+    const items=[...x.files.map(f=>({file:f})),...(x.vault?[{vault:1}]:[]),...x.kids.map(k=>({kid:k}))];
+    const files=items.filter(i=>!i.kid), kids=x.kids;
+    files.forEach((it,j)=>{
+      const lastF=j===files.length-1&&!kids.length, b=nx+(lastF?'└── ':'├── ');
+      if(it.vault) out+=`${b}<span class="lk" data-lock="1">🔒 Personal documents → vault (request access)</span>\n`;
+      else out+=`${b}<span class="file ${String(it.file).startsWith('★')?'new':''}">${esc(String(it.file).replace('★',''))}</span>\n`;
+    });
+    walk(kids,nx);
+  });
+  walk(TREE[e.code],'');
+  return out;
+}
+function nextName(parent,label,siblings){
+  const clean=label.trim().replace(/[^\p{L}\p{N} &-]/gu,'').replace(/\s+/g,'_').slice(0,40);
+  if(!parent){ // top level, numbered before 99_Archive
+    const nums=siblings.map(s=>parseInt(s.n)).filter(n=>!isNaN(n)&&n<99);
+    return String(Math.max(...nums)+1).padStart(2,'0')+'_'+clean;
+  }
+  const base=parent.n.split('_')[0];
+  return `${base}.${parent.kids.length+1}_${clean}`;
+}
+function bindLocks(scope){
+  scope.querySelectorAll('[data-lock]').forEach(el=>el.onclick=()=>{
+    let m=scope.querySelector('.lockmsg');
+    if(!m){m=document.createElement('div');m.className='toast lockmsg';scope.appendChild(m);}
+    m.textContent="Access request sent to the custodians (demo). Personal documents are never shared automatically.";
+  });
+}
+function renderFolders(){
+  const e=byCode(selected), box=document.getElementById('folderBox'), t=TREE[e.code];
+  const opts=[`<option value="">Top level</option>`,...t.filter(x=>x.n!=="99_Archive").map(x=>`<option value="${esc(x.n)}">Inside ${esc(x.n)}</option>`)].join('');
+  box.innerHTML=`<h4>Folders · ${esc(e.name)}</h4><pre class="ftree">${treeHtml(e)}</pre>
+    <div class="addf"><select id="afParent" aria-label="Where to add the folder">${opts}</select>
+    <input id="afName" placeholder="New folder name, e.g. Licences" maxlength="40" aria-label="New folder name">
+    <button class="btn" id="afAdd">+ Add folder</button></div><div id="afMsg"></div>`;
+  bindLocks(box);
+  document.getElementById('afAdd').onclick=()=>{
+    const name=document.getElementById('afName').value, pn=document.getElementById('afParent').value, msg=document.getElementById('afMsg');
+    if(!name.trim()){msg.innerHTML='<div class="err">Please enter a folder name.</div>';return;}
+    const parent=pn?findFolder(t,pn):null;
+    const n=nextName(parent,name,t);
+    const nf={n,files:[],kids:[],isNew:true};
+    if(parent) parent.kids.push(nf); else t.splice(t.length-1,0,nf);
+    foldersCreated++; renderStats(); renderFolders();
+    document.getElementById('afMsg').innerHTML=`<div class="toast">Created <b>${esc(n)}</b>, numbered to follow the structure.</div>`;
+  };
+}
+
+/* ----- Ownership ----- */
+// Effective ownership held by the group (Alan France) in an entity, summed over every path
+function groupShare(code){
+  if(code===ROOT) return 100;
+  return byCode(code).owners.reduce((s,o)=>s+o.pct*groupShare(o.e)/100,0);
+}
+function paths(code){
+  const e=byCode(code);
+  if(!e.owners.length) return [[{name:e.name}]];
+  const res=[];
+  for(const o of e.owners) for(const up of paths(o.e)) res.push([{name:e.name},{pct:o.pct},...up]);
+  return res;
+}
+function ancestors(code,acc=new Set()){
+  for(const o of byCode(code).owners) if(!acc.has(o.e)){acc.add(o.e);ancestors(o.e,acc);}
+  return acc;
+}
+function descendants(code,acc=new Set()){
+  ENT.forEach(e=>{if(e.owners.some(o=>o.e===code)&&!acc.has(e.code)){acc.add(e.code);descendants(e.code,acc);}});
+  return acc;
+}
+function depth(code){
+  const o=byCode(code).owners;
+  return o.length?1+Math.max(...o.map(x=>depth(x.e))):0;
+}
+const fmt=n=>(Math.round(n*10)/10).toString().replace(/\.0$/,'')+'%';
+const ext=e=>100-e.owners.reduce((s,o)=>s+o.pct,0);
+
+/* ----- Rendering ----- */
+function renderStats(){
+  document.getElementById('stats').innerHTML=
+    `<span>Entities <b>${ENT.length}</b></span><span>Countries <b>${new Set(ENT.map(e=>e.cc)).size}</b></span>`+
+    `<span>Folders created <b>${foldersCreated}</b></span><span>UBO documents generated <b>${uboGenerated}</b></span>`;
+}
+function renderList(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const list=ENT.filter(e=>!q||(e.name+' '+e.code+' '+e.cc).toLowerCase().includes(q));
+  document.getElementById('elist').innerHTML=list.length?list.map(e=>
+    `<button class="${e.code===selected?'on':''}" data-code="${e.code}">${esc(e.name)}</button>`).join(''):
+    '<span style="color:#888;font-size:13px">No entity found</span>';
+  document.querySelectorAll('#elist button').forEach(b=>b.onclick=()=>select(b.dataset.code));
+}
+function renderMap(){
+  const up=ancestors(selected), down=descendants(selected);
+  const shown=mode==="group"?ENT:ENT.filter(e=>e.code===selected||up.has(e.code)||down.has(e.code));
+  const levels={}; shown.forEach(e=>{const d=depth(e.code);(levels[d]=levels[d]||[]).push(e);});
+  const keys=Object.keys(levels).map(Number).sort((a,b)=>a-b);
+  const maxN=Math.max(...keys.map(k=>levels[k].length));
+  const W=Math.max(700,maxN*128+40), BW=114, BH=40, top=22, gap=96;
+  const H=top+(keys.length-1)*gap+BH+30;
+  const pos={};
+  keys.forEach((d,li)=>{const l=levels[d], step=W/l.length; l.forEach((e,i)=>pos[e.code]={x:step*i+step/2,y:top+li*gap+BH/2});});
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Group structure map">`;
+  const edges=[], labels=[];
+  shown.forEach(e=>{
+    const notes=[];
+    e.owners.forEach(o=>{
+      const cls=(e.code===selected||up.has(e.code))?'chain':(down.has(e.code)&&(o.e===selected||down.has(o.e)))?'sub':'';
+      if(!pos[o.e]||(mode==='entity'&&!cls)){notes.push(`${o.pct}% ${byCode(o.e).name}`);return;}
+      const a=pos[o.e], b=pos[e.code], my=(a.y+b.y)/2;
+      edges.push({cls,d:`M${a.x},${a.y+BH/2} C${a.x},${my} ${b.x},${my} ${b.x},${b.y-BH/2}`});
+      const lx=b.x+(a.x-b.x)*0.28+(a.x===b.x?6:0), ly=b.y-BH/2-12;
+      labels.push(`<text class="elbl ${cls}" x="${lx}" y="${ly}" text-anchor="${a.x<b.x?'end':'start'}">${o.pct}%</text>`);
+    });
+    const x=ext(e); if(x>0&&e.code!==ROOT) notes.push(`${x}% external`);
+    if(notes.length){const b=pos[e.code];
+      labels.push(`<text class="elbl" x="${b.x+BW/2+6}" y="${b.y+4}">+ ${esc(notes.join(' · '))}</text>`);}
+  });
+  const rank=c=>c==='chain'||c==='sub'?1:0;
+  edges.sort((a,b)=>rank(a.cls)-rank(b.cls)).forEach(e=>s+=`<path class="eedge ${e.cls}" d="${e.d}"/>`);
+  s+=labels.join('');
+  shown.forEach(e=>{
+    const p=pos[e.code], cls=e.code===selected?'sel':up.has(e.code)?'chain':down.has(e.code)?'sub':'';
+    s+=`<g class="enode ${cls}" data-code="${e.code}" tabindex="0"><rect x="${p.x-BW/2}" y="${p.y-BH/2}" width="${BW}" height="${BH}" rx="6"/>`+
+       `<text x="${p.x}" y="${p.y-2}">${esc(e.name.length>18?e.name.slice(0,17)+'…':e.name)}</text><text class="code" x="${p.x}" y="${p.y+13}">${e.cc} · ${e.code}${e.code===ROOT?' · parent':''}</text></g>`;
+  });
+  s+='</svg>';
+  const m=document.getElementById('map'); m.innerHTML=s;
+  if(m.scrollWidth>m.clientWidth){m.scrollLeft=pos[selected].x/W*m.scrollWidth-m.clientWidth/2;}
+  m.querySelectorAll('.enode').forEach(g=>{g.onclick=()=>select(g.dataset.code);
+    g.onkeydown=ev=>{if(ev.key==='Enter')select(g.dataset.code);};});
+  document.getElementById('segEntity').textContent=`Only ${byCode(selected).name}`;
+}
+function renderDetail(){
+  const e=byCode(selected), ps=paths(selected), subs=descendants(selected);
+  document.getElementById('chainBox').innerHTML=`<h4>Ownership chain · ${esc(e.name)}</h4>`+
+    (e.code===ROOT?`<div class="path">Alan France is the parent company of the group.</div><div class="path" style="color:#888">${subs.size} subsidiaries below it.</div>`:
+    `<div class="path" style="color:#888;margin-bottom:4px">← % = owned by</div>`+
+    ps.map(p=>`<div class="path">${p.map(x=>x.name?esc(x.name):`<span style="color:var(--blue-dark)">← ${x.pct}%</span>`).join(' ')}</div>`).join('')+
+    `<div class="path" style="color:#888;margin-top:6px">${ps.length} path${ps.length>1?'s':''} to the parent company${subs.size?` · ${subs.size} subsidiar${subs.size>1?'ies':'y'} below`:''}</div>`);
+  const g=groupShare(selected), x=100-g;
+  document.getElementById('uboBox').innerHTML=`<h4>Ownership &amp; UBO</h4>`+
+    `<table class="ubo-t"><tr><td>Alan France (parent), effective</td><td>${fmt(g)}</td></tr>`+
+    (x>0.05?`<tr><td>Outside the group</td><td>${fmt(x)}</td></tr>`:'')+`</table>`+
+    `<p style="font-size:13px;color:#666;margin:8px 0 0">${e.code===ROOT?'The UBOs are the individuals recorded in Alan France\'s own UBO register.':`The UBOs are traced through Alan France, which holds ${fmt(g)} of this entity, adding up every path.`}</p>`+
+    `<div class="btns"><button class="btn" id="genUbo">Generate UBO document</button><button class="btn ghost" id="goFolders">Open folders</button></div>`;
+  document.getElementById('genUbo').onclick=generateUbo;
+  document.getElementById('goFolders').onclick=()=>document.getElementById('folderBox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function generateUbo(){
+  const e=byCode(selected), g=groupShare(selected), x=100-g;
+  const folder=findFolder(TREE[e.code],"03.2_UBO_declarations");
+  const v=String(folder.files.filter(f=>f.includes(today)).length+1).padStart(2,'0');
+  const fname=`${e.cc}_${e.code}_UBO_${today}_v${v}.pdf`;
+  folder.files.push('★'+fname); uboGenerated++;
+  const pathTxt=ps=>ps.map(p=>p.map(y=>y.name?esc(y.name):`← ${y.pct}%`).join(' '));
+  const ps=e.code===ROOT?['Alan France (parent company)']:pathTxt(paths(selected));
+  lastDoc={fname,text:`UBO DECLARATION (DRAFT - DEMO, FICTIONAL DATA)\n${fname}\n\nEntity: ${e.name} (${e.cc} / ${e.code})\nDate: ${today}\n\nOwnership structure:\n${ps.join('\n').replace(/←/g,'<-')}\n\nEffective ownership of Alan France (parent): ${fmt(g)}${x>0.05?`\nOutside the group: ${fmt(x)}`:''}\n\nBeneficial owners: the individuals recorded in Alan France's UBO register, traced through the chain above.\n\nLegal representative: ____________________   Date: __________\n`};
+  document.getElementById('docArea').innerHTML=`<div class="doc">
+    <div class="dh"><span>DRAFT · ${fname}</span><span>Ready for signature</span></div>
+    <h5>UBO DECLARATION</h5>
+    <div style="color:#666;font-size:14px">${esc(e.name)} · ${e.cc} · ${e.code} · ${today}</div>
+    <p style="margin:12px 0 4px"><b>Ownership structure</b></p>
+    ${ps.map(p=>`<div style="font-size:14px">${p}</div>`).join('')}
+    <table><tr><th>Shareholder</th><th>Effective ownership</th></tr>
+      <tr><td>Alan France (parent company)</td><td>${fmt(g)}</td></tr>${x>0.05?`<tr><td>Outside the group</td><td>${fmt(x)}</td></tr>`:''}</table>
+    <p style="font-size:14px;margin:0 0 6px"><b>Beneficial owners:</b> the individuals recorded in Alan France's UBO register, traced through the chain above.</p>
+    <p style="font-size:14px;margin:0">The undersigned declares that, to the best of their knowledge, the information above about the beneficial owners of ${esc(e.name)} is accurate and complete.</p>
+    <div class="sig"><div>Legal representative</div><div>Date</div></div>
+  </div>
+  <div class="btns"><button class="btn" id="sendSig">Send for signature</button><button class="btn ghost" id="dlDoc">Download draft (.txt)</button></div>
+  <div id="docMsg"><div class="toast">Saved to 03_Maintenance/03.2_UBO_declarations as <b>${fname}</b></div></div>`;
+  document.getElementById('sendSig').onclick=()=>document.getElementById('docMsg').innerHTML=
+    `<div class="toast">In the real tool, this step sends the document for e-signature to the legal representative.</div>`;
+  document.getElementById('dlDoc').onclick=()=>{
+    const b=new Blob([lastDoc.text],{type:'text/plain'}), a=document.createElement('a');
+    a.href=URL.createObjectURL(b); a.download=lastDoc.fname.replace('.pdf','.txt'); a.click(); URL.revokeObjectURL(a.href);
+  };
+  renderFolders(); renderStats();
+  document.getElementById('docArea').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function select(code){
+  selected=code; document.getElementById('docArea').innerHTML='';
+  renderList(); renderMap(); renderDetail(); renderFolders();
+}
+function renderParents(){
+  const o=ENT.map(e=>`<option value="${e.code}">${esc(e.name)}</option>`).join('');
+  document.getElementById('fParent').innerHTML=o;
+  document.getElementById('fParent2').innerHTML=`<option value="">None</option>`+o;
+}
+
+/* ----- Events ----- */
+document.getElementById('search').addEventListener('input',renderList);
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{
+  mode=b.dataset.mode; document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b)); renderMap();});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.getElementById('view-ent').classList.toggle('hidden',b.dataset.tab!=='ent');
+  document.getElementById('view-new').classList.toggle('hidden',b.dataset.tab!=='new');
+});
+document.getElementById('fCode').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,''));
+document.getElementById('fCountry').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,''));
+document.getElementById('fCreate').onclick=()=>{
+  const v=id=>document.getElementById(id).value.trim();
+  const name=v('fName'), code=v('fCode'), cc=v('fCountry'), p1=v('fParent'), p2=v('fParent2');
+  const pct=Number(v('fPct')), pct2=Number(v('fPct2')||0), err=document.getElementById('fErr');
+  err.textContent='';
+  if(!name) return err.textContent='Please enter the entity name.';
+  if(code.length<2) return err.textContent='The short code needs at least 2 characters.';
+  if(byCode(code)) return err.textContent=`The code ${code} is already used.`;
+  if(cc.length!==2) return err.textContent='Please enter a 2-letter country code.';
+  if(!(pct>=1&&pct<=100)) return err.textContent='Ownership must be between 1 and 100%.';
+  if(p2&&p2===p1) return err.textContent='The second owner must be a different entity.';
+  if(p2&&!(pct2>=1)) return err.textContent='Please enter the second owner\'s %.';
+  if(pct+(p2?pct2:0)>100) return err.textContent='Ownership can\'t add up to more than 100%.';
+  const owners=[{e:p1,pct}]; if(p2) owners.push({e:p2,pct:pct2});
+  const ent={code,name,cc,owners}; ENT.push(ent); addEntityFolders(ent,false);
+  TREE[code].forEach(f=>f.isNew=true);
+  const extPct=100-owners.reduce((s,o)=>s+o.pct,0);
+  document.getElementById('newResult').innerHTML=`<div class="toast">Created <b>${esc(name)}</b> with ${countFolders(TREE[code])} folders, following the naming convention.${extPct?` ${extPct}% is held outside the group.`:''} Files will be named like <b>${cc}_${code}_AoA_${today}_v01.pdf</b>.</div>
+    <div class="box" style="margin-top:12px"><h4>New folder structure</h4><pre class="ftree">${treeHtml(ent)}</pre></div>
+    <div class="btns"><button class="btn" id="openNew">See it in the group map</button></div>`;
+  TREE[code].forEach(f=>delete f.isNew);
+  bindLocks(document.getElementById('newResult'));
+  document.getElementById('openNew').onclick=()=>{document.querySelector('.tabs button[data-tab=ent]').click();select(code);
+    document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'});};
+  ['fName','fCode','fCountry'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fPct').value=100; document.getElementById('fPct2').value=0;
+  renderParents(); renderStats(); renderList(); renderMap();
+};
+renderParents(); renderStats(); select(selected);
+</script>
+</body>
+</html>
