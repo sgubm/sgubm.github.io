@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sara Uberti-Bona Marin – Legal Operations and Automation</title>
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <nav class="main-nav">
@@ -72,7 +72,7 @@
             </div>
             <div class="basics-row">
               <span class="basics-label" data-en="Title:" data-es="Título:">Title:</span>
-              <span class="basics-value" data-en="Operations Specialist • Legal Operations • Legal Engineer" data-es="Legal Operations • Paralegal • Legal Engineer">Operations Specialist • Legal Operations • Legal Engineer</span>
+              <span class="basics-value" data-en="Senior Legal Ops • Operations Specialist • Legal Engineer" data-es="Senior Legal Ops • Especialista en Operaciones • Legal Engineer">Senior Legal Ops • Operations Specialist • Legal Engineer</span>
             </div>
             <div class="basics-row">
               <span class="basics-label" data-en="Studies:" data-es="Formación:">Studies:</span>
@@ -167,7 +167,7 @@
 
       <div class="projects-accordion">
 
-        <div class="projects-accordion-box projects-accordion-box--featured projects-accordion-box--c1 is-open" data-projects-accordion>
+        <div id="project-claims" class="projects-accordion-box projects-accordion-box--featured projects-accordion-box--c1 is-open" data-projects-accordion>
           <button type="button" class="projects-accordion-trigger" aria-expanded="true">
             <span class="projects-accordion-trigger-main">
               <span class="projects-accordion-label" data-en="Legal Intake &amp; Claims Workflow Automation" data-es="Intake legal y automatización del flujo de reclamaciones">Legal Intake &amp; Claims Workflow Automation</span>
@@ -212,7 +212,7 @@
 
         <div class="projects-accordion-grid">
 
-        <div class="projects-accordion-box projects-accordion-box--c2" data-projects-accordion>
+        <div id="project-signature" class="projects-accordion-box projects-accordion-box--c2" data-projects-accordion>
           <button type="button" class="projects-accordion-trigger" aria-expanded="false">
             <span class="projects-accordion-trigger-main">
               <span class="projects-accordion-label" data-en="Contract Execution &amp; Signature Automation" data-es="Ejecución contractual y automatización de firmas">Contract Execution &amp; Signature Automation</span>
@@ -255,7 +255,7 @@
           </div>
         </div>
 
-        <div class="projects-accordion-box projects-accordion-box--c3" data-projects-accordion>
+        <div id="project-templates" class="projects-accordion-box projects-accordion-box--c3" data-projects-accordion>
           <button type="button" class="projects-accordion-trigger" aria-expanded="false">
             <span class="projects-accordion-trigger-main">
               <span class="projects-accordion-label" data-en="Template-Based Contract Generation" data-es="Generación contractual basada en plantillas">Template-Based Contract Generation</span>
@@ -300,7 +300,7 @@
           </div>
         </div>
 
-        <div class="projects-accordion-box projects-accordion-box--c4" data-projects-accordion>
+        <div id="project-kpi" class="projects-accordion-box projects-accordion-box--c4" data-projects-accordion>
           <button type="button" class="projects-accordion-trigger" aria-expanded="false">
             <span class="projects-accordion-trigger-main">
               <span class="projects-accordion-label" data-en="Legal Data Visibility &amp; KPI Dashboarding" data-es="Visibilidad de datos legales y cuadros de mando KPI">Legal Data Visibility &amp; KPI Dashboarding</span>
@@ -333,7 +333,7 @@
           </div>
         </div>
 
-        <div class="projects-accordion-box projects-accordion-box--c5" data-projects-accordion>
+        <div id="project-entity-structure" class="projects-accordion-box projects-accordion-box--c5" data-projects-accordion>
           <button type="button" class="projects-accordion-trigger" aria-expanded="false">
             <span class="projects-accordion-trigger-main">
               <span class="projects-accordion-label" data-en="Corporate and Entity Structure" data-es="Estructura corporativa y de entidades">Corporate and Entity Structure</span>
@@ -378,7 +378,7 @@
           </div>
         </div>
 
-        <div class="projects-accordion-box projects-accordion-box--c6" data-projects-accordion>
+        <div id="project-entity-folders" class="projects-accordion-box projects-accordion-box--c6" data-projects-accordion>
           <button type="button" class="projects-accordion-trigger" aria-expanded="false">
             <span class="projects-accordion-trigger-main">
               <span class="projects-accordion-label" data-en="Automation for new Entity Document Structure" data-es="Automatización de la estructura documental de nuevas entidades">Automation for new Entity Document Structure</span>
@@ -412,7 +412,7 @@
           </div>
         </div>
 
-        <div class="projects-accordion-box projects-accordion-box--c7" data-projects-accordion>
+        <div id="project-review-assistant" class="projects-accordion-box projects-accordion-box--c7" data-projects-accordion>
           <button type="button" class="projects-accordion-trigger" aria-expanded="false">
             <span class="projects-accordion-trigger-main">
               <span class="projects-accordion-label" data-en="Contract Review Assistant" data-es="Asistente de revisión contractual">Contract Review Assistant</span>
@@ -495,11 +495,7 @@
       // Handle navigation clicks
       const heroHeader = document.querySelector('header.hero');
       const navLinks = document.querySelectorAll('.nav-link');
-      navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-          e.preventDefault();
-          
-          const targetSection = this.getAttribute('data-section');
+      function showSection(targetSection) {
           const section = document.getElementById(targetSection);
           
           // Hide all sections (including buffer banner)
@@ -522,8 +518,33 @@
               heroHeader.classList.remove('section-hidden');
             }
           }
+      }
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          showSection(this.getAttribute('data-section'));
         });
       });
+
+      // Direct links: #cv, #projects, #contact, or #project-... opens that project
+      function openFromHash() {
+        const id = decodeURIComponent(location.hash.slice(1));
+        if (!id) return;
+        if (['about', 'cv', 'projects', 'contact'].includes(id)) {
+          showSection(id);
+          window.scrollTo(0, 0);
+          return;
+        }
+        const box = document.getElementById(id);
+        if (box && box.hasAttribute('data-projects-accordion')) {
+          showSection('projects');
+          box.classList.add('is-open');
+          const t = box.querySelector('.projects-accordion-trigger');
+          if (t) t.setAttribute('aria-expanded', 'true');
+          setTimeout(function () { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+        }
+      }
+      window.addEventListener('hashchange', openFromHash);
 
       // Projects: buffer-style accordions (click to expand / collapse)
       document.querySelectorAll('#projects [data-projects-accordion]').forEach(function (box) {
@@ -540,6 +561,8 @@
           }
         });
       });
+
+      openFromHash();
 
       // Handle CV index navigation clicks
       const cvNavLinks = document.querySelectorAll('.cv-nav-link');
