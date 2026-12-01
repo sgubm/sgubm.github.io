@@ -52,7 +52,6 @@
     <section id="cv" class="section-hidden">
       <div class="cv-header">
         <h2 data-en="CV" data-es="CV">CV</h2>
-        <button class="download-cv-button" id="downloadCV">Download CV</button>
       </div>
       <nav class="cv-index">
         <ul>
@@ -567,16 +566,6 @@
         updateLanguage(currentLanguage);
       });
 
-      // Handle CV download
-      const downloadCVButton = document.getElementById('downloadCV');
-      if (downloadCVButton) {
-        downloadCVButton.addEventListener('click', function() {
-          const link = document.createElement('a');
-          link.href = 'cv.pdf';
-          link.download = 'Sara_Uberti-Bona_Marin_CV.pdf';
-          link.click();
-        });
-      }
     });
 
     function updateLanguage(lang) {
@@ -593,12 +582,6 @@
           }
         }
       });
-
-      // Update download button text
-      const downloadButton = document.getElementById('downloadCV');
-      if (downloadButton) {
-        downloadButton.textContent = lang === 'es' ? 'Descargar CV' : 'Download CV';
-      }
     }
 
   </script>
