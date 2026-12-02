@@ -170,6 +170,12 @@
   .funbox .hack{border-top:3px solid var(--amber)}
   .hsteps > div{background:var(--amber-soft);border-radius:6px;padding:12px 14px}
   @media (max-width:820px){.jump{grid-template-columns:minmax(0,1fr)} .funbox{padding:26px 20px}}
+  .botbox{margin-top:16px;background:linear-gradient(135deg,#fdf6e7,#f8e9cc);border:1px solid #e6c690;border-radius:8px;padding:14px 16px}
+  .botbox .bt{color:#8a5d17;font-size:15px;letter-spacing:.06em;margin-bottom:4px}
+  .botbox p{font-size:14.5px;margin:0 0 8px;line-height:1.55}
+  .botbox .bq{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+  .botbox .bq span{background:#fff;border:1px solid #ecd9b5;border-radius:14px 14px 14px 4px;padding:5px 11px;font-size:13.5px;color:#5a4a2a;align-self:flex-start;font-family:var(--sans)}
+  .botbox .bn{font-size:13px;color:#8a5d17;margin:0}
   footer{text-align:center;color:var(--muted);font-size:15px;margin-top:70px}
   footer a{color:var(--blue)}
 
@@ -238,9 +244,9 @@
         <text class="flowlbl" x="360" y="398" transform="rotate(-45 360 398)">opened</text>
         <text class="flowlbl" x="352" y="122" transform="rotate(45 352 122)">updates</text>
         <text class="flowlbl" x="268" y="270">learnings</text>
-        <line x1="260" y1="22" x2="330" y2="22" stroke="#c98a2b" stroke-width="1.4" stroke-dasharray="3 4"/>
-        <rect x="332" y="6" width="150" height="32" rx="16" fill="#f8f0e2" stroke="#c98a2b"/>
-        <text x="407" y="27" text-anchor="middle" font-size="13" fill="#8a5d17">feeds a Slack bot</text>
+        <line x1="260" y1="22" x2="300" y2="22" stroke="#c98a2b" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <rect x="302" y="4" width="212" height="36" rx="18" fill="#f8f0e2" stroke="#c98a2b" stroke-width="1.6"/>
+        <text x="408" y="27" text-anchor="middle" font-size="13" font-weight="bold" fill="#8a5d17">🤖 AI bot: answers &amp; finds docs</text>
         <g class="node active" data-k="kb" tabindex="0">
           <circle class="ring" cx="260" cy="72" r="44"/><text class="icon" x="260" y="70">✦</text>
           <text class="num" x="190" y="60">01</text><text class="label" x="260" y="140">Knowledge Base</text>
@@ -365,10 +371,13 @@
 /* ---------- Diamond ---------- */
 const DATA = {
   kb: {
-    t: "01 · Knowledge Base", tags:[["The source of truth",""],["Feeds the bot","green"]],
+    t: "01 · Knowledge Base", tags:[["The source of truth",""],["Powers an AI bot","green"]],
     p: "Everything we research, decide or learn about a country, kept in one place.",
     inside: ["Research and legal assessments","First communications on how to open","Requirements and checklists","Country particularities, such as how documents must be named or signed"],
-    auto: "Every stage writes its learnings back here. AI could draft the checklist for a new country from previous openings, and a Slack bot could answer quick questions, such as where a document is or what a country requires."
+    auto: "Every stage writes its learnings back here, and AI could draft the checklist for a new country from previous openings.",
+    bot: "Then we build an <b>AI bot</b> on top of the Knowledge Base, connected to Slack. Anyone can ask it a question in plain words and get an answer in seconds, with the source.",
+    botEx: ["Where are the Articles of Association for Alan Spain?","Do director signatures in this country need to be wet ink?","Which documents are still missing for the new entity?"],
+    botNote: "It answers from the Knowledge Base and finds documents by their location. It never reads the confidential vault."
   },
   pre: {
     t: "02 · Pre-incorporation", tags:[["Confidential","red"],["Needs leadership","red"]],
@@ -395,7 +404,8 @@ function show(k){
   nodes.forEach(n=>n.classList.toggle('active',n.dataset.k===k));
   panel.innerHTML=`<h3>${d.t}</h3>`+d.tags.map(([x,c])=>`<span class="tag ${c}">${x}</span>`).join('')+
     `<p class="small">${d.p}</p><h4>What's inside</h4><ul class="small">${d.inside.map(i=>`<li>${i}</li>`).join('')}</ul>`+
-    `<h4>How it works</h4><p class="small" style="margin:0">${d.auto}</p>`;
+    `<h4>How it works</h4><p class="small" style="margin:0">${d.auto}</p>`+
+    (d.bot?`<div class="botbox"><div class="bt">🤖 The AI bot</div><p>${d.bot}</p><div class="bq">${d.botEx.map(q=>`<span>“${q}”</span>`).join('')}</div><p class="bn">${d.botNote}</p></div>`:'');
 }
 nodes.forEach(n=>{n.addEventListener('click',()=>show(n.dataset.k));
   n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(n.dataset.k);}});});
